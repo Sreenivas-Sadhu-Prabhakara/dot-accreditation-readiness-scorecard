@@ -11,6 +11,10 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // ---- state ----
+  // Declared before loadOrDefault() runs: that call may set corruptShown, so a later
+  // "var corruptShown = false" would clobber it and the corrupt-file notice would never show.
+  var corruptShown = false;
+  function warnCorrupt() { corruptShown = true; }
   var state = loadOrDefault();
 
   function defaults() {
@@ -28,9 +32,6 @@
     }
     return loaded;
   }
-  var corruptShown = false;
-  function warnCorrupt() { corruptShown = true; }
-
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage off: run without persistence */ }
   }
