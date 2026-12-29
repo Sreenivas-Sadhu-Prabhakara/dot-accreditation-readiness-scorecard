@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>DOT Accreditation Readiness Scorecard · Open MSME</title>
+  <meta name="description" content="A free self-check for Philippine homestays, hotels, resorts and travel &amp; tour operators: score your readiness for DOT accreditation, see which documents are still missing, and print an application-prep pack. Runs offline; nothing leaves your device.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="DOT Accreditation Readiness Scorecard · Open MSME">
+  <meta property="og:description" content="Self-check your readiness for Philippine DOT accreditation, list missing documents and print a prep pack. A self-check, not an official assessment.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">DOT readiness</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tourism · Philippines</div>
+        <h1>DOT Accreditation Readiness Scorecard</h1>
+        <p class="lede">A self-check for your DOT accreditation: score how ready you are, see which documents you still need, and print an application-prep pack. This is a self-check, <strong>not</strong> an official assessment, and it does not make you accredited.</p>
+        <div class="who">
+          <span class="pill">Homestays, hotels &amp; resorts</span>
+          <span class="pill">Travel &amp; tour operators</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card">
+          <h2>Your business</h2>
+
+          <div class="field">
+            <label for="biz">Establishment or agency name <span class="hint">optional, for the printout</span></label>
+            <div class="inp">
+              <input type="text" id="biz" autocomplete="off" placeholder="e.g. Isla Verde Homestay">
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="type">Enterprise type</label>
+              <div class="inp">
+                <select id="type">
+                  <option value="accommodation">Accommodation (hotel, resort, inn, apartel, homestay)</option>
+                  <option value="travel_tour">Travel &amp; tour agency / operator</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="app">Application</label>
+              <div class="inp">
+                <select id="app">
+                  <option value="new">New application</option>
+                  <option value="renewal">Renewal</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field wfh" id="wfh-field" hidden>
+            <label class="check">
+              <input type="checkbox" id="wfh">
+              <span>Operating under a Work-From-Home arrangement <span class="hint">adds DOT's extra requirements</span></span>
+            </label>
+          </div>
+
+          <div class="statusbox" id="legal" role="note"></div>
+
+          <h2 class="mt">Documents to prepare</h2>
+          <p class="muted small">Mark each as <strong>Ready</strong>, <strong>Not yet</strong>, or <strong>N/A</strong> (not applicable to you). The list comes from this tool's data — confirm it against the current DOT list linked beside each item. New or untouched items start as <strong>Not yet</strong>.</p>
+          <div id="checklist" class="checklist"></div>
+
+          <h2 class="mt">Your own criteria <span class="hint reg">optional</span></h2>
+          <p class="muted small">Add anything the official DOT self-assessment form (or your local DOT office) asks for that is not listed above — facility standards, fire safety, business registration, insurance. These are <strong>your own entries</strong>, not from this tool's data.</p>
+          <div class="addrow">
+            <div class="inp">
+              <label class="vh" for="custom-text">New criterion</label>
+              <input type="text" id="custom-text" autocomplete="off" placeholder="e.g. Fire safety inspection certificate">
+            </div>
+            <button class="btn ghost" id="custom-add" type="button">Add</button>
+          </div>
+          <div id="custom-list" class="checklist"></div>
+        </section>
+
+        <section class="card sticky">
+          <h2>Readiness</h2>
+          <div class="result-primary">
+            <div class="k">Documents ready</div>
+            <div class="v" id="score-main">—</div>
+            <div class="sub" id="score-sub">Choose your type and mark each document.</div>
+            <div class="bar" aria-hidden="true"><span id="bar-fill" class="bar-fill"></span></div>
+          </div>
+
+          <div id="verdict" class="statusbox warn" role="status"></div>
+
+          <div class="result-section">
+            <h3 id="missing-h">Still to prepare</h3>
+            <ul id="missing-list" class="ticklist"></ul>
+          </div>
+
+          <div class="result-section">
+            <h3 id="ready-h">Marked ready</h3>
+            <ul id="ready-list" class="ticklist ok"></ul>
+          </div>
+
+          <div class="result-section" id="na-section" hidden>
+            <h3>Marked not applicable</h3>
+            <ul id="na-list" class="ticklist muted"></ul>
+          </div>
+
+          <p class="prepared small muted" id="prepared"></p>
+
+          <div class="btnrow">
+            <button class="btn primary" id="print" type="button">Print / Save prep pack</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+          <p class="small muted">Everything you enter stays in this browser on this device. Nothing is uploaded, and there are no accounts.</p>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Pick your enterprise type and whether you are applying for the first time or renewing. The tool shows the documents DOT accreditation asks for, lets you mark each one <strong>Ready</strong>, <strong>Not yet</strong> or <strong>N/A</strong>, and counts your readiness as the share of applicable documents you have marked ready. Items marked N/A are left out of the count. An untouched list reads as <em>not ready</em> — it never shows a pass until you have actually marked the documents.</p>
+        <p>The <strong>"still to prepare"</strong> list is your to-do list; the printout is an application-prep pack you can take to your DOT regional office. The tool does <strong>not</strong> submit anything, does not compute a star rating, and prints no fee or validity period.</p>
+
+        <h2>A worked example <span class="hint reg">made-up figures</span></h2>
+        <p class="muted small">This example is invented to show the shape of a result, not real data for any business.</p>
+        <p>Isla Verde Homestay applies for the first time as an <strong>accommodation</strong> establishment. The six documents for a new application are: the application form, the self-assessment form, a valid mayor's/business permit, a letter of intent, a sworn statement of undertaking, and a waste-water discharge permit. The owner already has the permit, the letter of intent and the sworn statement (3 ready), is still completing the two forms, and marks the waste-water permit <strong>N/A</strong> because the municipality confirmed it is not required for a homestay of that size. Readiness then counts 3 of 5 applicable documents = <strong>60%</strong>, with the two forms on the "still to prepare" list.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; sources</summary>
+          <p>The documentary list is taken from a local-government tourism office's published list reflecting the DOT's streamlined post-2020 requirements (see the README rules table). The DOT is the authority: confirm the current list, forms, fees and validity on the <a href="https://tourism.gov.ph/accreditations/online">DOT online accreditation page</a> before filing. Requirements differ by region and can change.</p>
+          <p>Accommodation and travel &amp; tour services are <strong>primary tourism enterprises</strong> under the Tourism Act of 2009 (RA 9593), for which national DOT accreditation is required by law. This tool shows that status with its source; it never decides whether you personally are covered, accredited or eligible — only the DOT does.</p>
+          <p>The tool does not reproduce the interior facility / star-rating criteria of the self-assessment form, because the current DOT star-rating criteria could not be verified against an authoritative source. The self-assessment form appears only as one document line; fill the official form directly, and use the "your own criteria" box for anything you want to track.</p>
+          <p>Readiness is a simple count of applicable documents marked ready, rounded to a whole percent and never rounded up to 100% while any document is still pending. Your entries are saved in this browser only; clearing site data or using another device starts fresh.</p>
+        </details>
+
+        <div class="note">A self-check to help you get your papers in order — it is not a DOT assessment and does not guarantee accreditation. Confirm the current requirements with the DOT.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
